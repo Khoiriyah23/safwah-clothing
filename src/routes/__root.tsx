@@ -11,6 +11,7 @@ import appCss from "../styles.css?url";
 import { CartProvider } from "@/lib/cart";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { Toaster } from "sonner";
 
 function NotFoundComponent() {
   return (
@@ -88,6 +89,7 @@ function RootComponent() {
           </main>
           <Footer />
         </div>
+        <Toaster position="top-center" />
       </CartProvider>
     </QueryClientProvider>
   );
