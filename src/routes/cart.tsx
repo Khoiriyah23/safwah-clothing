@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCart } from "@/lib/cart";
-import { resolveImage } from "@/lib/products";
+import { resolveImage, formatNGN } from "@/lib/products";
 import { Minus, Plus, X } from "lucide-react";
 
 export const Route = createFileRoute("/cart")({
@@ -65,7 +65,7 @@ function Cart() {
                       <Plus size={14} />
                     </button>
                   </div>
-                  <p className="font-serif text-lg text-primary">${(it.price * it.quantity).toFixed(2)}</p>
+                  <p className="font-serif text-lg text-primary">{formatNGN(it.price * it.quantity)}</p>
                 </div>
               </div>
             </li>
@@ -77,16 +77,16 @@ function Cart() {
           <div className="mt-4 space-y-2 text-sm">
             <div className="flex justify-between text-muted-foreground">
               <span>Subtotal</span>
-              <span>${subtotal.toFixed(2)}</span>
+              <span>{formatNGN(subtotal)}</span>
             </div>
             <div className="flex justify-between text-muted-foreground">
               <span>Shipping</span>
-              <span>{subtotal >= 150 ? "Free" : "$10.00"}</span>
+              <span>{subtotal >= 100000 ? "Free" : formatNGN(2500)}</span>
             </div>
           </div>
           <div className="mt-4 border-t border-border pt-4 flex justify-between font-serif text-lg text-primary">
             <span>Total</span>
-            <span>${(subtotal + (subtotal >= 150 ? 0 : 10)).toFixed(2)}</span>
+            <span>{formatNGN(subtotal + (subtotal >= 100000 ? 0 : 2500))}</span>
           </div>
           <Link
             to="/checkout"

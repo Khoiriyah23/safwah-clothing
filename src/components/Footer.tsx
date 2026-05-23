@@ -5,16 +5,15 @@ export function Footer() {
         <div>
           <div className="font-serif text-2xl tracking-[0.25em]">SAFWAH</div>
           <p className="mt-3 text-sm text-primary-foreground/70 max-w-xs">
-            Premium Islamic clothing crafted with intention. Modest, modern, made to last.
+            Premium Arabic calligraphy streetwear. Heavyweight tees, hoodies and sweatshirts, made to last.
           </p>
         </div>
         <div className="text-sm">
           <h4 className="text-gold uppercase tracking-wider text-xs mb-3">Shop</h4>
           <ul className="space-y-2 text-primary-foreground/70">
-            <li>Abayas</li>
-            <li>Thobes</li>
-            <li>Kaftans</li>
-            <li>Hijabs</li>
+            <li>Oversized T-shirts</li>
+            <li>Hoodies</li>
+            <li>Sweatshirts</li>
           </ul>
         </div>
         <div className="text-sm">

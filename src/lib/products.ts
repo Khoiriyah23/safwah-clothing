@@ -21,4 +21,17 @@ export function resolveImage(url: string): string {
   return map[url] ?? url;
 }
 
+// Replace with your real WhatsApp number in international format (no +, no spaces).
+export const WHATSAPP_NUMBER = "2348000000000";
+
+export function formatNGN(value: number | string): string {
+  const n = typeof value === "string" ? Number(value) : value;
+  return `₦${Math.round(n).toLocaleString("en-NG")}`;
+}
+
+export function whatsappOrderUrl(productName: string, size: string): string {
+  const message = `Asalaamu alaikum, I'd like to order: ${productName} (Size: ${size}). Is it available?`;
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
 export const heroImage = hero;

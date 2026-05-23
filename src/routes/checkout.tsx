@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { useCart } from "@/lib/cart";
+import { formatNGN } from "@/lib/products";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/checkout")({
@@ -56,7 +57,7 @@ function Checkout() {
     if (items.length === 0) navigate({ to: "/cart" });
   }, [items, navigate]);
 
-  const shipping = subtotal >= 150 ? 0 : 10;
+  const shipping = subtotal >= 100000 ? 0 : 2500;
   const total = subtotal + shipping;
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -131,7 +132,7 @@ function Checkout() {
             disabled={submitting}
             className="w-full bg-primary py-4 text-sm uppercase tracking-wider text-primary-foreground hover:bg-primary/90 disabled:opacity-60"
           >
-            {submitting ? "Placing order…" : `Place order · $${total.toFixed(2)}`}
+            {submitting ? "Placing order…" : `Place order · ${formatNGN(total)}`}
           </button>
         </div>
 
@@ -143,19 +144,19 @@ function Checkout() {
                 <span className="text-muted-foreground">
                   {it.name} <span className="text-xs">({it.size}) × {it.quantity}</span>
                 </span>
-                <span className="text-primary">${(it.price * it.quantity).toFixed(2)}</span>
+                <span className="text-primary">{formatNGN(it.price * it.quantity)}</span>
               </li>
             ))}
           </ul>
           <div className="mt-4 border-t border-border pt-4 space-y-2 text-sm">
             <div className="flex justify-between text-muted-foreground">
-              <span>Subtotal</span><span>${subtotal.toFixed(2)}</span>
+              <span>Subtotal</span><span>{formatNGN(subtotal)}</span>
             </div>
             <div className="flex justify-between text-muted-foreground">
-              <span>Shipping</span><span>{shipping === 0 ? "Free" : `$${shipping.toFixed(2)}`}</span>
+              <span>Shipping</span><span>{shipping === 0 ? "Free" : formatNGN(shipping)}</span>
             </div>
             <div className="flex justify-between font-serif text-lg text-primary border-t border-border pt-3">
-              <span>Total</span><span>${total.toFixed(2)}</span>
+              <span>Total</span><span>{formatNGN(total)}</span>
             </div>
           </div>
           <Link to="/cart" className="mt-4 block text-center text-xs uppercase tracking-wider text-muted-foreground hover:text-gold">
