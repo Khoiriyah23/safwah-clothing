@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { z } from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { useCart } from "@/lib/cart";
+import { formatNGN } from "@/lib/products";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/checkout")({
@@ -56,7 +57,7 @@ function Checkout() {
     if (items.length === 0) navigate({ to: "/cart" });
   }, [items, navigate]);
 
-  const shipping = subtotal >= 150 ? 0 : 10;
+  const shipping = subtotal >= 100000 ? 0 : 2500;
   const total = subtotal + shipping;
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -131,7 +132,7 @@ function Checkout() {
             disabled={submitting}
             className="w-full bg-primary py-4 text-sm uppercase tracking-wider text-primary-foreground hover:bg-primary/90 disabled:opacity-60"
           >
-            {submitting ? "Placing order…" : `Place order · $${total.toFixed(2)}`}
+            {submitting ? "Placing order…" : `Place order · ${formatNGN(total)}`}
           </button>
         </div>
 

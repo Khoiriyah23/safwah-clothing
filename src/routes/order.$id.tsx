@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Check } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
+import { formatNGN } from "@/lib/products";
 
 export const Route = createFileRoute("/order/$id")({
   component: OrderConfirmation,
@@ -53,16 +54,16 @@ function OrderConfirmation() {
               <span className="text-muted-foreground">
                 {it.name} <span className="text-xs">({it.size}) × {it.quantity}</span>
               </span>
-              <span className="text-primary">${(it.price * it.quantity).toFixed(2)}</span>
+              <span className="text-primary">{formatNGN(it.price * it.quantity)}</span>
             </li>
           ))}
         </ul>
         <div className="mt-4 border-t border-border pt-4 space-y-2 text-sm">
           <div className="flex justify-between text-muted-foreground">
-            <span>Subtotal</span><span>${Number(order.subtotal).toFixed(2)}</span>
+            <span>Subtotal</span><span>{formatNGN(Number(order.subtotal))}</span>
           </div>
           <div className="flex justify-between font-serif text-lg text-primary border-t border-border pt-3">
-            <span>Total</span><span>${Number(order.total).toFixed(2)}</span>
+            <span>Total</span><span>{formatNGN(Number(order.total))}</span>
           </div>
         </div>
         <div className="mt-6 text-sm">
