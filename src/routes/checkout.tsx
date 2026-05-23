@@ -144,19 +144,19 @@ function Checkout() {
                 <span className="text-muted-foreground">
                   {it.name} <span className="text-xs">({it.size}) × {it.quantity}</span>
                 </span>
-                <span className="text-primary">${(it.price * it.quantity).toFixed(2)}</span>
+                <span className="text-primary">{formatNGN(it.price * it.quantity)}</span>
               </li>
             ))}
           </ul>
           <div className="mt-4 border-t border-border pt-4 space-y-2 text-sm">
             <div className="flex justify-between text-muted-foreground">
-              <span>Subtotal</span><span>${subtotal.toFixed(2)}</span>
+              <span>Subtotal</span><span>{formatNGN(subtotal)}</span>
             </div>
             <div className="flex justify-between text-muted-foreground">
-              <span>Shipping</span><span>{shipping === 0 ? "Free" : `$${shipping.toFixed(2)}`}</span>
+              <span>Shipping</span><span>{shipping === 0 ? "Free" : formatNGN(shipping)}</span>
             </div>
             <div className="flex justify-between font-serif text-lg text-primary border-t border-border pt-3">
-              <span>Total</span><span>${total.toFixed(2)}</span>
+              <span>Total</span><span>{formatNGN(total)}</span>
             </div>
           </div>
           <Link to="/cart" className="mt-4 block text-center text-xs uppercase tracking-wider text-muted-foreground hover:text-gold">
