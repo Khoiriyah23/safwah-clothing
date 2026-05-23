@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
-import { resolveImage, heroImage } from "@/lib/products";
+import { resolveImage, heroImage, formatNGN } from "@/lib/products";
 import { ArrowRight } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -9,7 +9,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "SAFWAH — Premium Islamic Clothing" },
-      { name: "description", content: "Discover modern, modest essentials. Abayas, thobes, kaftans and hijabs crafted from premium fabrics." },
+      { name: "description", content: "Premium Arabic calligraphy streetwear. Oversized t-shirts, hoodies and sweatshirts crafted from heavyweight fabrics." },
     ],
   }),
 });
@@ -39,7 +39,7 @@ function Home() {
               Modesty,<br />refined.
             </h1>
             <p className="mt-6 max-w-md text-base text-muted-foreground leading-relaxed">
-              Timeless silhouettes in premium fabrics, finished with hand-detailed gold embroidery. Made for every moment of your day.
+              Heavyweight oversized tees, hoodies and sweatshirts finished with hand-drawn Arabic calligraphy prints. Made for everyday wear, built to last.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
@@ -60,13 +60,13 @@ function Home() {
             <div className="relative aspect-[4/5] overflow-hidden">
               <img
                 src={heroImage}
-                alt="SAFWAH navy abaya with gold embroidery"
+                alt="SAFWAH Arabic calligraphy oversized tee"
                 width={1600}
                 height={1200}
                 className="h-full w-full object-cover"
               />
               <div className="absolute bottom-4 left-4 bg-background/90 backdrop-blur px-4 py-2 text-xs uppercase tracking-wider text-primary">
-                Royal Navy Abaya · $189
+                Bismillah Oversized Tee · ₦15,000
               </div>
             </div>
           </div>
@@ -105,7 +105,7 @@ function Home() {
               </div>
               <div className="mt-4">
                 <h3 className="font-serif text-lg text-primary">{p.name}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">${Number(p.price).toFixed(2)}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{formatNGN(p.price)}</p>
               </div>
             </Link>
           ))}
@@ -116,9 +116,9 @@ function Home() {
       <section className="border-y border-border bg-accent/40">
         <div className="mx-auto max-w-7xl px-4 md:px-6 py-16 grid gap-8 md:grid-cols-3 text-center">
           {[
-            { t: "Premium Fabrics", d: "Sourced and woven with care for drape, breathability and longevity." },
-            { t: "Hand-finished", d: "Embroidery and detailing completed by skilled artisans, never machines alone." },
-            { t: "Modest by Design", d: "Cuts and lengths considered for full coverage without sacrificing elegance." },
+            { t: "Premium Garments", d: "Heavyweight cotton and fleece, garment-dyed for depth, built to hold shape wash after wash." },
+            { t: "Arabic Calligraphy", d: "Original hand-drawn calligraphy prints, screen-printed and embroidered for lasting detail." },
+            { t: "Made to Wear", d: "Boxy, oversized cuts designed for everyday comfort without sacrificing the silhouette." },
           ].map((b) => (
             <div key={b.t}>
               <h3 className="font-serif text-xl text-primary">{b.t}</h3>
