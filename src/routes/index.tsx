@@ -1,8 +1,25 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { resolveImage, heroImage, formatNGN } from "@/lib/products";
+import { resolveImage, formatNGN } from "@/lib/products";
 import { ArrowRight } from "lucide-react";
+import hero1 from "@/assets/hero-1.jpg";
+import hero2 from "@/assets/hero-2.jpg";
+import hero3 from "@/assets/hero-3.jpg";
+import hero4 from "@/assets/hero-4.jpg";
+import hero5 from "@/assets/hero-5.jpg";
+import hero6 from "@/assets/hero-6.jpg";
+import hero7 from "@/assets/hero-7.jpg";
+import hero8 from "@/assets/hero-8.jpg";
+import hero9 from "@/assets/hero-9.jpg";
+import hero10 from "@/assets/hero-10.jpg";
+import hero11 from "@/assets/hero-11.jpg";
+
+const heroImages = [
+  hero1, hero2, hero3, hero4, hero5,
+  hero6, hero7, hero8, hero9, hero10, hero11
+];
 
 export const Route = createFileRoute("/")({
   component: Home,
@@ -15,6 +32,15 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
+  const [currentHero, setCurrentHero] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentHero((prev) => (prev + 1) % heroImages.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, []);
+
   const { data: featured } = useQuery({
     queryKey: ["products", "featured"],
     queryFn: async () => {
@@ -56,15 +82,31 @@ function Home() {
               </Link>
             </div>
           </div>
+
           <div className="order-1 md:order-2">
             <div className="relative aspect-[4/5] overflow-hidden">
-              <img
-                src={heroImage}
-                alt="SAFWAH Arabic calligraphy oversized tee"
-                width={1600}
-                height={1200}
-                className="h-full w-full object-cover"
-              />
+              {heroImages.map((img, i) => (
+                <img
+                  key={i}
+                  src={img}
+                  alt="SAFWAH collection"
+                  className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
+                    i === currentHero ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+              ))}
+              {/* Dot indicators */}
+              <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex gap-2">
+                {heroImages.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setCurrentHero(i)}
+                    className={`h-1.5 rounded-full transition-all duration-300 ${
+                      i === currentHero ? "w-6 bg-gold" : "w-1.5 bg-white/60"
+                    }`}
+                  />
+                ))}
+              </div>
               <div className="absolute bottom-4 left-4 bg-background/90 backdrop-blur px-4 py-2 text-xs uppercase tracking-wider text-primary">
                 Bismillah Oversized Tee · ₦15,000
               </div>

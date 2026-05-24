@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 171.66 171.65">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #0f172a;
+      }
+
+      .cls-2 {
+        fill: none;
+        stroke: #ab9233;
+        stroke-miterlimit: 10;
+        stroke-width: 2.9px;
+      }
+
+      .cls-3 {
+        fill: #ab9233;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <g>
+        <path class="cls-1" d="M122.47,103.51l21.73-25.2-22.05-19.02-14.49,16.8-14.7-12.68,14.49-16.8-22.05-19.02-21.73,25.2,58.79,50.71Zm-.21-29.47l7.35,6.34-7.24,8.4-7.35-6.34,7.24-8.4Zm-36.74-31.69l7.35,6.34-7.24,8.4-7.35-6.34,7.24-8.4Z"/>
+        <polygon class="cls-1" points="49.4 99.07 42.15 107.47 27.46 94.79 49.19 69.59 56.54 75.93 42.05 92.73 49.4 99.07"/>
+        <path class="cls-1" d="M49.5,113.81l21.73-25.2,7.35,6.34-14.49,16.8,7.35,6.34,14.49-16.8,22.05,19.02-21.73,25.2-36.74-31.69Zm43.88,8.56l-7.35-6.34-7.24,8.4,7.35,6.34,7.24-8.4Z"/>
+        <rect class="cls-3" x="54.91" y="60.34" width="8.32" height="8.32" transform="translate(56.47 -22.92) rotate(40.78)"/>
+        <rect class="cls-3" x="63.31" y="67.59" width="8.32" height="8.32" transform="translate(63.24 -26.65) rotate(40.78)"/>
+        <rect class="cls-3" x="80.61" y="95.66" width="38.82" height="8.32" transform="translate(89.48 -41.09) rotate(40.78)"/>
+        <rect class="cls-3" x="96.67" y="27.85" width="8.32" height="8.32" transform="translate(45.39 -58.09) rotate(40.78)"/>
+      </g>
+      <g>
+        <polygon class="cls-2" points="169.6 85.83 145.06 110.37 145.06 145.06 110.36 145.06 85.83 169.59 61.3 145.06 26.6 145.06 26.6 110.37 2.05 85.83 26.6 61.29 26.6 26.59 61.3 26.59 85.83 2.05 110.36 26.59 145.06 26.59 145.06 61.29 169.6 85.83"/>
+        <g>
+          <g>
+            <polyline class="cls-2" points="62.83 136.72 34.32 136.72 34.32 112.58"/>
+            <polyline class="cls-2" points="108.83 136.72 137.33 136.72 137.33 112.58"/>
+          </g>
+          <g>
+            <polyline class="cls-2" points="108.83 34.92 137.33 34.92 137.33 59.06"/>
+            <polyline class="cls-2" points="62.83 34.92 34.32 34.92 34.32 59.06"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

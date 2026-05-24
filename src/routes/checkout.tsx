@@ -52,10 +52,11 @@ function Checkout() {
   const { items, subtotal, clear } = useCart();
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
+  const [ordered, setOrdered] = useState(false);
 
   useEffect(() => {
-    if (items.length === 0) navigate({ to: "/cart" });
-  }, [items, navigate]);
+    if (items.length === 0 && !ordered) navigate({ to: "/cart" });
+  }, [items, navigate, ordered]);
 
   const shipping = subtotal >= 100000 ? 0 : 2500;
   const total = subtotal + shipping;
@@ -75,19 +76,33 @@ function Checkout() {
     setSubmitting(true);
     try {
       const { data, error } = await supabase
-        .from("orders")
-        .insert({
-          ...parsed.data,
-          customer_phone: parsed.data.customer_phone || null,
-          items: items as never,
-          subtotal,
-          total,
-        })
-        .select("id")
-        .single();
-      if (error) throw error;
-      clear();
-      navigate({ to: "/order/$id", params: { id: data.id } });
+      .from("orders")
+      .insert({
+        customer_name: parsed.data.customer_name,
+        customer_email: parsed.data.customer_email,
+        customer_phone: parsed.data.customer_phone || null,
+        shipping_address: parsed.data.shipping_address as string,
+        city: parsed.data.city,
+        postal_code: parsed.data.postal_code,
+        country: parsed.data.country,
+        items: items as never,
+        subtotal,
+        total,
+        payment_status: "pending" as never,
+    })
+  .select("id")
+  .single();
+
+ if (error) throw error;
+setOrdered(true);
+// Auto notify you on WhatsApp
+const orderSummary = items.map(i => `${i.name} (${i.size}) x${i.quantity}`).join(", ");
+const notifyUrl = `https://wa.me/2349131578384?text=${encodeURIComponent(
+  `🛍️ NEW SAFWAH ORDER!\n\nCustomer: ${parsed.data.customer_name}\nPhone: ${parsed.data.customer_phone || "Not provided"}\nAddress: ${parsed.data.shipping_address}, ${parsed.data.city}\n\nItems: ${orderSummary}\n\nTotal: ₦${total.toLocaleString()}\n\nOrder ID: ${data.id.slice(0,8).toUpperCase()}`
+)}`;
+window.open(notifyUrl, "_blank");
+navigate({ to: "/order/$id", params: { id: data.id } });
+setTimeout(() => clear(), 500);
     } catch (err) {
       console.error(err);
       toast.error("Could not place order. Please try again.");

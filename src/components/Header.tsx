@@ -21,9 +21,13 @@ export function Header() {
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
 
-        <Link to="/" className="font-serif text-2xl tracking-[0.25em] text-primary">
-          SAFWAH
-        </Link>
+        <Link to="/" className="flex items-center">
+<img
+  src="/src/assets/safwah_logo_gold.svg"
+  alt="SAFWAH"
+  className="h-16 w-auto"
+/>
+</Link>
 
         <nav className="hidden md:flex items-center gap-10">
           <Link to="/" className={navLink} activeProps={{ className: "text-gold" }} activeOptions={{ exact: true }}>
