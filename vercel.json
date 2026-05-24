@@ -1,9 +1,8 @@
 {
   "buildCommand": "bun run build",
-  "outputDirectory": "dist/client",
   "installCommand": "bun install",
-  "framework": null,
+  "outputDirectory": "dist/client",
   "rewrites": [
-    { "source": "/(.*)", "destination": "/" }
+    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
