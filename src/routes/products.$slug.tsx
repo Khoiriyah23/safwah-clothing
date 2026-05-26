@@ -131,11 +131,6 @@ function ProductDetail() {
             {formatNGN(product.price)}
           </p>
 
-          {!product.is_available && (
-            <span className="mt-2 inline-block bg-red-50 px-3 py-1 text-xs uppercase tracking-wider text-red-600">
-              Out of Stock
-            </span>
-          )}
 
           <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
             {product.description}
