@@ -62,22 +62,19 @@ export type Database = {
         }
         Relationships: []
       }
-     products: {
-  Row: {
-    category: string
-    created_at: string
-    description: string
-    featured: boolean | null
-    id: string
-    image_url: string
-    name: string
-    price: number
-    sizes: string[] | null
-    slug: string
-    is_available: boolean | null
-    color: string | null
-    stock_quantity: number | null
-  }
+      products: {
+        Row: {
+          category: string
+          created_at: string
+          description: string
+          featured: boolean
+          id: string
+          image_url: string
+          name: string
+          price: number
+          sizes: string[]
+          slug: string
+        }
         Insert: {
           category: string
           created_at?: string
@@ -89,9 +86,6 @@ export type Database = {
           price: number
           sizes?: string[]
           slug: string
-          is_available?: boolean | null
-          color?: string | null
-          stock_quantity?: number | null
         }
         Update: {
           category?: string
@@ -104,9 +98,6 @@ export type Database = {
           price?: number
           sizes?: string[]
           slug?: string
-          is_available?: boolean | null
-          color?: string | null
-          stock_quantity?: number | null
         }
         Relationships: []
       }
