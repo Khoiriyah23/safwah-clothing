@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ShoppingBag, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { useCart } from "@/lib/cart";
+import logo from "@/assets/safwah_logo.svg";
 
 export function Header() {
   const { count } = useCart();
@@ -23,7 +24,7 @@ export function Header() {
 
         <Link to="/" className="flex items-center">
 <img
-  src="/src/assets/safwah_logo_gold.svg"
+  src={logo}
   alt="SAFWAH"
   className="h-16 w-auto"
 />

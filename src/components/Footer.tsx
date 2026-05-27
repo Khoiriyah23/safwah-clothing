@@ -1,3 +1,5 @@
+import logo from "@/assets/safwah_logo.svg";
+
 export function Footer() {
   return (
     <footer className="mt-24 border-t border-border bg-primary text-primary-foreground">
@@ -6,10 +8,10 @@ export function Footer() {
         {/* Brand */}
         <div>
           <img
-            src="/src/assets/safwah_logo.svg"
-            alt="SAFWAH"
-            className="h-16 w-auto brightness-0 invert"
-          />
+  src={logo}
+  alt="SAFWAH"
+  className="h-16 w-auto"
+/>
           <p className="mt-4 text-sm text-primary-foreground/70 max-w-xs leading-relaxed">
             Premium Arabic calligraphy streetwear. Heavyweight tees, hoodies and sweatshirts, made to last.
           </p>
