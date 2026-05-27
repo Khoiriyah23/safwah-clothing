@@ -1,4 +1,4 @@
-import logo from "@/assets/safwah_logo.svg";
+import logo from "@/assets/safwah_footer_logo.svg";
 
 export function Footer() {
   return (

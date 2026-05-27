@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ShoppingBag, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { useCart } from "@/lib/cart";
-import logo from "@/assets/safwah_logo.svg";
+import logo from "@/assets/safwah_nav_logo.svg";
 
 export function Header() {
   const { count } = useCart();
