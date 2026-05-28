@@ -43,7 +43,8 @@ function Products() {
             params={{ slug: p.slug }}
             className="group block"
           >
-            <div className="aspect-[3/4] overflow-hidden bg-accent">
+            {/* Updated: Added rounded corners and hover shadow to the image container */}
+            <div className="aspect-[3/4] overflow-hidden bg-accent rounded-[1.5rem] shadow-md group-hover:shadow-xl transition-shadow duration-300">
               <img
                 src={resolveImage(p.image_url)}
                 alt={p.name}
