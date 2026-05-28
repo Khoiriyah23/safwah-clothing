@@ -38,37 +38,36 @@
   --radius: 0.25rem;
 
   /* SAFWAH palette: #0E1716 primary, #AC9230 gold, #0B0B0B tertiary */
-  --background: oklch(0.995 0.003 80);            /* warm off-white */
-  --foreground: oklch(0.12 0.02 170);             /* #0E1716 dark */
+  --background: oklch(0.995 0.003 80);
+  --foreground: #0E1716;
 
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.12 0.02 170);
+  --card-foreground: #0E1716;
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.12 0.02 170);
+  --popover-foreground: #0E1716;
 
-  --primary: oklch(0.13 0.02 168);                /* #0E1716 dark green-black */
+  --primary: #0E1716;
   --primary-foreground: oklch(0.99 0.005 80);
 
   --secondary: oklch(0.96 0.008 80);
-  --secondary-foreground: oklch(0.13 0.02 168);
+  --secondary-foreground: #0E1716;
 
   --muted: oklch(0.96 0.008 80);
   --muted-foreground: oklch(0.5 0.02 168);
 
   --accent: oklch(0.95 0.015 85);
-  --accent-foreground: oklch(0.13 0.02 168);
+  --accent-foreground: #0E1716;
 
-  --gold: oklch(0.68 0.13 85);                    /* #AC9230 deeper gold */
-  --gold-foreground: oklch(0.13 0.02 168);
+  --gold: #AC9230;
+  --gold-foreground: #0E1716;
 
   --destructive: oklch(0.55 0.22 27);
   --destructive-foreground: oklch(0.99 0.005 80);
 
   --border: oklch(0.9 0.01 80);
   --input: oklch(0.9 0.01 80);
-  --ring: oklch(0.13 0.02 168);
+  --ring: #0E1716;
 }
-
 @layer base {
   * {
     border-color: var(--color-border);
